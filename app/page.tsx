@@ -1,378 +1,54 @@
-import { SITE } from "@/lib/site";
+import NewsSlider from "@/components/NewsSlider";
 
-const NAV = [
-  { href: "#about", label: "About" },
-  { href: "#pillars", label: "Pillars" },
-  { href: "#who", label: "Who we serve" },
-  { href: "#programs", label: "Programs" },
-  { href: "#team", label: "Team" },
-];
-
-const PILLARS = [
-  {
-    n: "01",
-    name: "Self",
-    sub: "Understanding yourself",
-    q: "Do I understand myself?",
-    body: "Self-awareness, emotional intelligence, confidence, identity, personal values, and emotional well-being.",
-  },
-  {
-    n: "02",
-    name: "Connection",
-    sub: "Understanding others",
-    q: "Do I know how to relate to others healthily?",
-    body: "Relationships, communication, empathy, respect, boundaries, friendship, and teamwork.",
-  },
-  {
-    n: "03",
-    name: "Growth",
-    sub: "Developing life skills",
-    q: "Do I have the skills to navigate challenges?",
-    body: "Resilience, decision-making, problem-solving, handling failure, managing pressure, and taking responsibility.",
-  },
-  {
-    n: "04",
-    name: "World",
-    sub: "Understanding the world around you",
-    q: "Do I understand the world I am growing up in?",
-    body: "Peer influence, social media, community responsibility, justice, civic engagement, and the social contexts that shape our choices.",
-  },
-  {
-    n: "05",
-    name: "Future",
-    sub: "Thinking about what comes next",
-    q: "Do I have the tools to think about where I might go next?",
-    body: "Education and career awareness, financial literacy, university preparation, goal-setting, and personal aspirations.",
-  },
-];
-
-const AUDIENCES = [
-  {
-    title: "Primary school",
-    body: "Confidence, self-expression, kindness, healthy friendships, teamwork, and curiosity about themselves and the world.",
-  },
-  {
-    title: "Grade 7–9",
-    body: "Transition and identity: adjusting to secondary school, forming healthy social circles, and building confidence.",
-  },
-  {
-    title: "Grade 10–11",
-    body: "Pressure, choices, and responsibility: peer pressure, relationships, personal values, and growing independence.",
-  },
-  {
-    title: "Grade 12 / Form 4",
-    body: "Life beyond high school: university realities, homesickness, boundaries, scholarships, financial literacy, and knowing when to seek support.",
-  },
-];
-
-const PROGRAMS = [
-  {
-    title: "Interactive school visits",
-    body: "Facilitated discussions, storytelling, small-group conversations, reflection exercises, and role-play with relatable university students and young professionals.",
-  },
-  {
-    title: "Career exposure and mentorship panels",
-    body: "Professionals from law, medicine, technology, engineering, finance, media, the arts and more share the honest realities behind their journeys.",
-  },
-  {
-    title: "Community outreach and children's homes",
-    body: "Mentorship, creative expression, educational sessions, and carefully coordinated support that combines material help with human connection.",
-  },
-  {
-    title: "Community service initiatives",
-    body: "Clean-ups, peer-support projects, school improvement, and donation drives that turn learning about responsibility into practising it.",
-  },
-  {
-    title: "Mentorship and continued engagement",
-    body: "Follow-up sessions, mentorship circles, career guidance, and referrals to professional support where needed.",
-  },
-];
-
-const TEAM = [
-  { name: "Khadija Kassim Farah", role: "CEO / Executive Director", body: "Strategic direction, partnerships, and organisational leadership." },
-  { name: "Huda Ibrahim Haithar", role: "Secretary", body: "Records, meetings, follow-up, and internal communication." },
-  { name: "Rahma Ilyas", role: "Operations & Coordination Lead", body: "Coordinating activities, logistics, and day-to-day delivery." },
-  { name: "Aisha Kulane", role: "Technology, Innovation and Digital Strategy Lead ", body: " Developing/maintaining the organization's website, registration systems, mentorship databases, digital resources, etc." },
-  { name: "Anisa Ibrahim Haithar", role: "Legal Advisor", body: "Compliance, safeguarding, consent, and data-protection guidance." },
-];
-
-function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return (
-    <p className={`text-xs font-semibold uppercase tracking-[0.3em] ${dark ? "text-stone" : "text-ink/60"}`}>
-      {children}
-    </p>
-  );
-}
-
-function ContactButton({ className = "" }: { className?: string }) {
-  if (!SITE.email) return null;
-  return (
-    <a
-      href={`mailto:${SITE.email}`}
-      className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition ${className}`}
-    >
-      Get in touch
-    </a>
-  );
-}
-
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      {/* NAV */}
-      <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="#top" className="font-serif text-lg font-semibold tracking-wide">
-            Voice <span className="text-ink/50">&amp;</span> Verse
-          </a>
-          <nav className="hidden items-center gap-8 text-sm md:flex" aria-label="Main">
-            {NAV.map((l) => (
-              <a key={l.href} href={l.href} className="text-ink/70 transition hover:text-ink">
-                {l.label}
-              </a>
-            ))}
-            <ContactButton className="bg-ink px-5 py-2 text-paper hover:bg-ink/85" />
-          </nav>
-          <details className="relative md:hidden">
-            <summary className="cursor-pointer list-none rounded-full border border-ink/20 px-4 py-2 text-sm font-medium">
-              Menu
-            </summary>
-            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-ink/10 bg-paper p-3 shadow-lg">
-              {NAV.map((l) => (
-                <a key={l.href} href={l.href} className="block rounded-lg px-3 py-2 text-sm hover:bg-mist">
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </details>
-        </div>
-      </header>
-
-      <main id="top">
-        {/* HERO */}
-        <section className="bg-stone">
-          <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
-            <div className="relative mb-10 flex items-center justify-center" aria-hidden="true">
-              <span className="font-serif text-[9rem] font-bold leading-none text-ink sm:text-[13rem]">V</span>
-              <span className="mx-3 h-32 w-px bg-ink sm:mx-5 sm:h-48" />
-              <span className="font-serif text-[9rem] font-bold leading-none text-ink sm:text-[13rem]">V</span>
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl bg-mist px-5 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.4em] text-ink sm:px-10 sm:py-3.5 sm:text-sm">
-                Voice &amp; Verse
-              </span>
-            </div>
-            <h1 className="font-serif text-4xl leading-tight sm:text-6xl">{SITE.tagline}</h1>
-            <p className="mt-6 max-w-2xl text-lg text-ink/80">
-              A youth empowerment and mentorship program helping young people understand themselves, build
-              practical life skills, and prepare for life beyond the classroom.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="#about"
-                className="inline-flex items-center justify-center rounded-full bg-ink px-7 py-3 text-sm font-semibold tracking-wide text-paper transition hover:bg-ink/85"
-              >
-                Learn more
-              </a>
-              <ContactButton className="border border-ink text-ink hover:bg-ink hover:text-paper" />
-            </div>
-            <p className="mt-14 text-xs font-semibold uppercase tracking-[0.45em] text-ink/70">
-              Youth Empowerment &nbsp;·&nbsp; Est. 2026
-            </p>
-          </div>
-        </section>
-
-        {/* ABOUT */}
-        <section id="about" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <div className="grid gap-12 md:grid-cols-2">
-            <div>
-              <Eyebrow>Why we exist</Eyebrow>
-              <h2 className="mt-4 font-serif text-3xl leading-snug sm:text-4xl">
-                Being academically prepared is not the same as being prepared for life.
-              </h2>
-            </div>
-            <div className="space-y-5 text-lg leading-relaxed text-ink/80">
-              <p>
-                A student can leave high school ready for university on paper and still feel unprepared for the
-                independence, uncertainty, relationships, and emotional challenges that come with it.
-              </p>
-              <p>
-                Voice &amp; Verse works alongside schools, universities, community organisations, and children&apos;s
-                homes to bridge that gap through honest conversations, mentorship, career exposure, and practical
-                life-skills training.
-              </p>
-              <p className="font-serif text-xl text-ink">
-                Young people should not have to figure everything out on their own.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl bg-mist p-8">
-              <Eyebrow>Our vision</Eyebrow>
-              <p className="mt-3 text-lg leading-relaxed">
-                A generation of confident, informed, responsible, compassionate, and purpose-driven young people who
-                recognise their potential and contribute positively to their communities.
-              </p>
-            </div>
-            <div className="rounded-3xl bg-mist p-8">
-              <Eyebrow>Our mission</Eyebrow>
-              <p className="mt-3 text-lg leading-relaxed">
-                To equip young people with life skills, emotional awareness, knowledge, mentorship, and real-world
-                exposure so they can understand themselves, navigate challenges, and explore their futures with
-                confidence.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* NAME MEANING */}
-        <section className="bg-ink text-paper">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24 md:grid-cols-2">
-            <div>
-              <Eyebrow dark>The name</Eyebrow>
-              <h3 className="mt-4 font-serif text-5xl">Voice</h3>
-              <p className="mt-4 leading-relaxed text-paper/80">
-                Expression, communication, and the fundamental importance of being heard. Young people deserve safe
-                spaces to ask questions, share ideas, and learn to use their voice responsibly.
-              </p>
-            </div>
-            <div>
-              <Eyebrow dark>&nbsp;</Eyebrow>
-              <h3 className="mt-4 font-serif text-5xl">Verse</h3>
-              <p className="mt-4 leading-relaxed text-paper/80">
-                Words, wisdom, values, and stories. A teacher who believes in them, a mentor who listens, or an honest
-                account of someone&apos;s journey can change what a young person believes is possible.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* PILLARS */}
-        <section id="pillars" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <Eyebrow>What we focus on</Eyebrow>
-          <h2 className="mt-4 max-w-2xl font-serif text-3xl leading-snug sm:text-4xl">Five pillars of youth development</h2>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PILLARS.map((p) => (
-              <article key={p.n} className="flex flex-col rounded-3xl border border-ink/10 bg-white/60 p-7">
-                <span className="font-serif text-3xl text-ink/30">{p.n}</span>
-                <h3 className="mt-3 font-serif text-2xl">{p.name}</h3>
-                <p className="text-sm text-ink/60">{p.sub}</p>
-                <p className="mt-4 text-sm italic text-ink/80">&ldquo;{p.q}&rdquo;</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/75">{p.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* WHO WE SERVE */}
-        <section id="who" className="bg-mist">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-            <Eyebrow>Who we serve</Eyebrow>
-            <h2 className="mt-4 max-w-2xl font-serif text-3xl leading-snug sm:text-4xl">
-              Meeting young people where they are
-            </h2>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {AUDIENCES.map((a) => (
-                <article key={a.title} className="rounded-3xl bg-paper p-7">
-                  <h3 className="font-serif text-xl">{a.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/75">{a.body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* PROGRAMS */}
-        <section id="programs" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <Eyebrow>What we do</Eyebrow>
-          <h2 className="mt-4 max-w-2xl font-serif text-3xl leading-snug sm:text-4xl">
-            Conversations, not lectures
-          </h2>
-          <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
-            {PROGRAMS.map((p, i) => (
-              <li key={p.title} className="grid gap-2 py-7 md:grid-cols-[4rem_1fr_2fr] md:gap-8">
-                <span className="font-serif text-xl text-ink/30">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-serif text-xl">{p.title}</h3>
-                <p className="leading-relaxed text-ink/75">{p.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* SAFEGUARDING */}
-        <section className="bg-ink text-paper">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-            <div className="grid gap-10 md:grid-cols-2">
-              <div>
-                <Eyebrow dark>Safeguarding</Eyebrow>
-                <h2 className="mt-4 font-serif text-3xl leading-snug sm:text-4xl">
-                  The safety and dignity of every young person comes first.
-                </h2>
-              </div>
-              <div className="space-y-4 leading-relaxed text-paper/80">
-                <p>
-                  All activities are carried out within appropriate child-protection frameworks and in cooperation
-                  with the relevant school, institution, or community authority, with clear standards on conduct,
-                  consent, confidentiality, supervision, and reporting.
-                </p>
-                <p>
-                  Mentorship is not a substitute for professional psychological, medical, legal, or child-protection
-                  services. Where a young person needs specialised help, we refer them on.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* TEAM */}
-        <section id="team" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <Eyebrow>Leadership</Eyebrow>
-          <h2 className="mt-4 max-w-2xl font-serif text-3xl leading-snug sm:text-4xl">
-            Co-founded at the intersection of criminal justice and psychology
-          </h2>
-          <p className="mt-5 max-w-2xl text-ink/75">
-            We understand the environments young people grow up in and the inner experiences that shape how they
-            respond to them, and we meet them with understanding rather than judgment.
-          </p>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAM.map((m) => (
-              <article key={m.name} className="rounded-3xl border border-ink/10 bg-white/60 p-7">
-                <h3 className="font-serif text-xl">{m.name}</h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-ink/55">{m.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-ink/75">{m.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* CONTACT / CTA */}
-        <section id="contact" className="bg-stone">
-          <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-28">
-            <h2 className="font-serif text-3xl leading-snug sm:text-5xl">
-              Bring Voice &amp; Verse to your school or community
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-ink/80">
-              We partner with schools, universities, children&apos;s homes, professionals, and organisations who want
-              to give young people a place to be heard.
-            </p>
-            <div className="mt-9">
-              {SITE.email ? (
-                <ContactButton className="bg-ink text-paper hover:bg-ink/85" />
-              ) : (
-                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-ink/70">Contact details coming soon</p>
-              )}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* FOOTER */}
-      <footer className="bg-ink text-paper/70">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm sm:flex-row sm:px-6">
-          <p className="font-serif text-paper">Voice &amp; Verse</p>
-          <p className="italic">{SITE.tagline}</p>
-          <p>&copy; 2026 Voice &amp; Verse. Youth Empowerment.</p>
-        </div>
-      </footer>
+<div className="hero">
+<img src="/hero.jpg" alt="Four smiling young people taking a group selfie on a grassy field" />
+<div className="inner">
+<h1>Know yourself, <em>own your voice</em></h1>
+<p>A youth mentorship programme in Kenya helping young people understand themselves, build life skills, and prepare for life beyond the classroom.</p>
+<div className="cta"><a className="btn" href="mailto:Youth.voiceorganization0@gmail.com?subject=Supporting%20Youth%20Voice">Donate</a><a className="btn out" href="/programs">Explore our work</a></div>
+</div>
+<div className="survey"><div><b>Help shape Youth Voice</b><span>Take our survey and tell us what young people need.</span></div><a className="btn teal" href="https://docs.google.com/forms/d/e/1FAIpQLSfh5RB91YfxMFjkmaJcjn9_lYlyLsWVGPjqZ2upmihXBPSaQw/viewform" target="_blank" rel="noopener">Take the survey</a></div>
+</div>
+<section id="impact" style={{ background: "var(--white)" }}><div className="wrap">
+<div className="head rv"><span className="eyebrow">Our impact</span><h2>The change we are <em>working towards</em></h2>
+<p>Youth Voice is new, and we would rather show you real results than big promises. This is what every session is built to achieve. Our first numbers and stories will appear here as we visit our first schools.</p></div>
+<div className="outcomes rv">
+<div className="outcome"><h3>Young people who know themselves</h3><p>Students who can name their emotions, understand their values and ask for help when they need it.</p></div>
+<div className="outcome o2"><h3>Ready for what comes next</h3><p>Students who feel prepared for the move from high school to university, work and independent life.</p></div>
+<div className="outcome o3"><h3>Mentors who have been there</h3><p>A growing network of university students and professionals who share honest stories and stay in touch.</p></div>
+</div>
+</div></section>
+<section id="pillars"><div className="wrap">
+<div className="head rv"><span className="eyebrow">What we do</span><h2>Five pillars of <em>youth development</em></h2></div>
+<div className="pillars rv">
+<div className="pillar"><h3>Self</h3><p>Understanding yourself</p></div>
+<div className="pillar"><h3>Connection</h3><p>Understanding others</p></div>
+<div className="pillar"><h3>Growth</h3><p>Developing life skills</p></div>
+<div className="pillar"><h3>World</h3><p>Understanding the world around you</p></div>
+<div className="pillar"><h3>Future</h3><p>Thinking about what comes next</p></div>
+</div>
+</div></section>
+<section id="involved" style={{ paddingTop: "0" }}><div className="wrap">
+<div className="head rv"><span className="eyebrow">Take part</span><h2>Ways to <em>get involved</em></h2></div>
+<div className="cards rv">
+<div className="card feat"><h3>Donate</h3><p>We are just starting out, so every gift goes to the basics: reaching our first schools with trained mentors, materials and safe, supervised sessions.</p><a className="btn" href="mailto:Youth.voiceorganization0@gmail.com?subject=Supporting%20Youth%20Voice">Give now</a></div>
+<div className="card"><h3>Invite us to your school</h3><p>Tell us what your students need and we will plan a session with you.</p><a className="btn out" href="mailto:Youth.voiceorganization0@gmail.com?subject=School%20visit">Request a visit</a></div>
+<div className="card"><h3>Become a mentor</h3><p>Share your honest story and help a young person see what is possible.</p><a className="btn out" href="mailto:Youth.voiceorganization0@gmail.com?subject=Volunteer%20mentor">Sign up</a></div>
+</div>
+</div></section>
+<section id="about" className="mission"><div className="wrap rv">
+<h2>Being prepared for exams is not the same as being <em>prepared for life</em></h2>
+<div><p>Youth Voice works alongside schools, universities and children’s homes, from high school through to university, to bridge that gap with honest conversations, mentorship and practical life skills.</p>
+<a className="btn out" href="mailto:Youth.voiceorganization0@gmail.com">Talk to us</a></div>
+</div></section>
+<section id="news" className="news"><div className="wrap">
+<div className="rv"><span className="eyebrow">From our socials</span><h2>Our <em>news</em></h2>
+<a className="btn teal" href="/news-media">More news</a></div>
+<NewsSlider />
+</div></section>
     </>
   );
 }

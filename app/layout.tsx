@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
+import Header from "@/components/Header";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -40,13 +42,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#a3a3a3",
+  themeColor: "#0f4d54",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+<div className="top"><div className="wrap"><a href="mailto:Youth.voiceorganization0@gmail.com?subject=Volunteer%20mentor">Become a mentor</a><a className="s" href="https://docs.google.com/forms/d/e/1FAIpQLSfh5RB91YfxMFjkmaJcjn9_lYlyLsWVGPjqZ2upmihXBPSaQw/viewform" target="_blank" rel="noopener">Take the survey</a><a className="d" href="mailto:Youth.voiceorganization0@gmail.com?subject=Supporting%20Youth%20Voice">Donate</a></div></div>
+<Header />
+<main>{children}</main>
+<footer id="contact"><div className="wrap">
+<div><b>Youth Voice</b><small>Know yourself, own your voice</small></div>
+<div><a href="mailto:Youth.voiceorganization0@gmail.com">Youth.voiceorganization0@gmail.com</a><br /><small>© 2026 Youth Voice. Youth empowerment.</small></div>
+</div></footer>
+<a className="dtab" href="mailto:Youth.voiceorganization0@gmail.com?subject=Supporting%20Youth%20Voice">Donate</a>
+</body>
     </html>
   );
 }
